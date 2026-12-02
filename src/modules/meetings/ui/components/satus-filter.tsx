@@ -1,4 +1,4 @@
-import { CircleXIcon, CircleCheckIcon, ClockArrowUpIcon, VideoIcon, LoaderIcon } from "lucide-react";
+import { CircleXIcon, CircleCheckIcon, VideoIcon, LoaderIcon } from "lucide-react";
 
 import { CommandSelect } from "@/components/command-select";
 import { MeetingStatus } from "../../types";

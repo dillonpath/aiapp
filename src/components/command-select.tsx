@@ -2,7 +2,7 @@ import { ReactNode, useState } from "react";
 import { ChevronsUpDownIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
-import { Command, CommandEmpty, CommandResponsiveDialog, CommandInput, CommandItem, CommandList } from "./ui/command";
+import { CommandEmpty, CommandResponsiveDialog, CommandInput, CommandItem, CommandList } from "./ui/command";
 
 interface Props {
     options: Array<{

@@ -22,8 +22,6 @@ const formSchema = z.object({
     password: z.string().min(1, { message: "Password is required" }),
 })
 
-type FormSchema = z.infer<typeof formSchema>
-
 export const SignInView = () => {
     const router = useRouter();
     const [error, setError] = useState<string | null>(null);

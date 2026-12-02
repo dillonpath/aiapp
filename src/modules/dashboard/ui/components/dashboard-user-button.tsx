@@ -5,7 +5,7 @@ import { DropdownMenu,
     DropdownMenuTrigger,
     DropdownMenuLabel,
     DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
-    import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter, DrawerTrigger } from "@/components/ui/drawer"
+    import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerFooter, DrawerTrigger } from "@/components/ui/drawer"
     
     import { Avatar, AvatarImage } from "@/components/ui/avatar";
     import { GeneratedAvatar } from "@/components/generated-avatar";
