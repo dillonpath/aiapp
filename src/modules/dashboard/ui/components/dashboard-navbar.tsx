@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { PanelLeftCloseIcon, PanelLeftIcon, Search, SearchIcon } from "lucide-react"
+import { PanelLeftCloseIcon, PanelLeftIcon, SearchIcon } from "lucide-react"
 import { useSidebar } from "@/components/ui/sidebar"
 import { DashboardCommand } from "./dashboard-command"
 import { useEffect, useState } from "react"

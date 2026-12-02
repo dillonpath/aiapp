@@ -1,9 +1,9 @@
 import { db } from "@/db";
-import { agents } from "@/db/schema";
+import { agents, meetings } from "@/db/schema";
 import { createTRPCRouter, protectedProcedure } from "@/trpc/init";
 import { agentsInsertSchema, agentsUpdateSchema } from "../schema";
 import { z } from "zod";
-import { and, count, desc, eq, getTableColumns, ilike, sql } from "drizzle-orm";
+import { and, count, desc, eq, getTableColumns, ilike } from "drizzle-orm";
 import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE, MIN_PAGE_SIZE } from "@/constants";
 import { TRPCError } from "@trpc/server";
 
@@ -51,7 +51,7 @@ export const agentsRouter = createTRPCRouter({
     getOne: protectedProcedure.input(z.object({ id : z.string() })).query(async ({ input, ctx }) => {
         const [existingAgent] = await db
             .select({
-                meetingCount: sql<number>`5`,
+                meetingCount: db.$count(meetings, eq(meetings.agentId, agents.id)),
                 ...getTableColumns(agents),
             })
             .from(agents)
@@ -87,7 +87,7 @@ export const agentsRouter = createTRPCRouter({
             const { page, pageSize, search } = input;
         const data = await db
             .select({
-                meetingCount: sql<number>`5`,
+                meetingCount: db.$count(meetings, eq(meetings.agentId, agents.id)),
                 ...getTableColumns(agents),
             })
             .from(agents)
@@ -107,7 +107,7 @@ export const agentsRouter = createTRPCRouter({
             .where(
                 and(
                     eq(agents.userId, ctx.auth.user.id),
-                    input?.search ? ilike(agents.name, `%{search}%`) : undefined,
+                    input?.search ? ilike(agents.name, `%${search}%`) : undefined,
                 )
             )
         

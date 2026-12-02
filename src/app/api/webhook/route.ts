@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
     let payload: unknown;
     try {
         payload = JSON.parse(body) as Record<string, unknown>;
-    } catch (error) {
+    } catch {
         return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
     }
     const eventType = (payload as Record<string, unknown>).type;
@@ -77,7 +77,7 @@ export async function POST(req: NextRequest) {
         const realtimeClient = await streamVideo.video.connectOpenAi({
             call,
             openAiApiKey: process.env.OPENAI_API_KEY!,
-            agentUserId: existingAgent.userId,
+            agentUserId: existingAgent.id,
         });
 
         realtimeClient.updateSession({
