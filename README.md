@@ -1,4 +1,4 @@
-# Meet.AI: Video Calls with Custom AI Agents
+
 
 A full-stack SaaS app where users build their own **AI agents** (for example, an interview coach, a language tutor, or a sales-call practice partner) and then **talk to them live over video**. Each agent joins the call as a real participant, speaks through the **OpenAI Realtime API**, and follows the instructions its creator wrote. When the call ends, the recording and transcript are saved automatically, and a **background job** turns the transcript into a structured AI summary.
 
